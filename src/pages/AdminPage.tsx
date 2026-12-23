@@ -245,15 +245,21 @@ export default function AdminPage() {
 
   if (authState !== "unlocked") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground">
-        <Card className="w-full max-w-md">
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10 text-foreground">
+        <img
+          src="/banner.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-black/45" />
+        <Card className="glass-panel animate-fade-up relative w-full max-w-md rounded-3xl">
           <CardHeader className="text-center">
             <img
               src="/logo.jpg"
               alt="Watchfolio"
-              className="mx-auto mb-2 h-16 w-16 rounded-2xl object-cover"
+              className="mx-auto mb-2 h-20 w-20 rounded-full object-cover ring-2 ring-amber-400/60"
             />
-            <CardTitle className="text-2xl">Watchfolio Admin</CardTitle>
+            <CardTitle className="text-2xl font-extrabold tracking-tight">Watchfolio <span className="gold-text">Admin</span></CardTitle>
             <CardDescription>
               Enter your admin password to continue.
             </CardDescription>
@@ -287,7 +293,7 @@ export default function AdminPage() {
                   </p>
                 )}
 
-                <Button type="submit" className="w-full" disabled={submitting}>
+                <Button type="submit" className="h-11 w-full rounded-full font-bold shadow-[0_12px_36px_rgba(245,176,65,0.35)]" disabled={submitting}>
                   <Lock className="mr-2 h-4 w-4" />
                   {submitting ? "Unlocking…" : "Unlock"}
                 </Button>
@@ -312,18 +318,18 @@ export default function AdminPage() {
       ];
 
   return (
-    <main className="min-h-screen bg-background px-4 py-8 text-foreground">
+    <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6">
       <div className="mx-auto w-full max-w-6xl space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
               src="/logo.jpg"
               alt="Watchfolio"
-              className="h-12 w-12 rounded-xl object-cover"
+              className="h-12 w-12 rounded-full object-cover ring-1 ring-amber-400/55"
             />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                Watchfolio Admin
+              <h1 className="text-2xl font-extrabold tracking-tight">
+                Watchfolio <span className="gold-text">Admin</span>
               </h1>
               <p className="text-sm text-muted-foreground">
                 Search TMDB and add titles to your archive.
@@ -337,7 +343,7 @@ export default function AdminPage() {
           </Button>
         </header>
 
-        <Card>
+        <Card className="glass-panel rounded-3xl">
           <CardContent className="pt-6">
             <form onSubmit={handleSearch} className="flex gap-3">
               <div className="flex-1 space-y-2">
@@ -367,7 +373,7 @@ export default function AdminPage() {
             )}
 
             {message && (
-              <p className="mt-4 flex items-center gap-2 text-sm text-emerald-400">
+              <p className="mt-4 flex items-center gap-2 text-sm text-amber-300">
                 <Check className="h-4 w-4" />
                 {message}
               </p>
@@ -379,7 +385,7 @@ export default function AdminPage() {
         <LibraryManager key={`library-${message}`} />
         <NotificationSettings />
         {selected && (
-          <Card>
+          <Card className="glass-panel rounded-3xl ring-1 ring-amber-400/30">
             <CardHeader>
               <CardTitle>Add “{selected.title}”</CardTitle>
               <CardDescription>
@@ -473,7 +479,7 @@ export default function AdminPage() {
             return (
               <Card
                 key={`${result.mediaType}-${result.tmdbId}`}
-                className="gap-0 overflow-hidden py-0"
+                className="gap-0 overflow-hidden rounded-2xl py-0 transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-amber-400/70"
               >
                 {poster ? (
                   <img
