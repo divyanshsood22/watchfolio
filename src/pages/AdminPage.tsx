@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import EpisodeTracker from "@/components/admin/EpisodeTracker";
 import LibraryManager from "@/components/admin/LibraryManager";
+import NotificationSettings from "@/components/admin/NotificationSettings";
 
 type AuthState = "loading" | "locked" | "unlocked";
 type MediaType = "movie" | "tv";
@@ -376,6 +377,7 @@ export default function AdminPage() {
 
         <EpisodeTracker key={message} />
         <LibraryManager key={`library-${message}`} />
+        <NotificationSettings />
         {selected && (
           <Card>
             <CardHeader>
