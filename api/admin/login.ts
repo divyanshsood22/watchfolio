@@ -3,7 +3,7 @@ import {
   requireSameOrigin,
   setSessionCookie,
   verifyAdminPassword,
-} from "../_lib/auth";
+} from "../_lib/auth.js";
 
 const MAX_FAILED_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000;

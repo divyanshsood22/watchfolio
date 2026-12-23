@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { isAuthenticated, requireSameOrigin } from "../_lib/auth";
-import { getSupabaseAdmin } from "../_lib/supabase";
+import { isAuthenticated, requireSameOrigin } from "../_lib/auth.js";
+import { getSupabaseAdmin } from "../_lib/supabase.js";
 import {
   detailsToTitleRow,
   getTmdbDetails,
   type MediaType,
-} from "../_lib/tmdb";
+} from "../_lib/tmdb.js";
 
 type AddTitleBody = {
   tmdbId?: unknown;

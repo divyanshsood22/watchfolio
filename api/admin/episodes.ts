@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { isAuthenticated, requireSameOrigin } from "../_lib/auth";
-import { getSupabaseAdmin } from "../_lib/supabase";
-import { getTmdbSeason } from "../_lib/tmdb";
+import { isAuthenticated, requireSameOrigin } from "../_lib/auth.js";
+import { getSupabaseAdmin } from "../_lib/supabase.js";
+import { getTmdbSeason } from "../_lib/tmdb.js";
 
 type EpisodeBody = {
   titleId?: unknown;

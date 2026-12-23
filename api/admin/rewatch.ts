@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { isAuthenticated, requireSameOrigin } from "../_lib/auth";
-import { getSupabaseAdmin } from "../_lib/supabase";
+import { isAuthenticated, requireSameOrigin } from "../_lib/auth.js";
+import { getSupabaseAdmin } from "../_lib/supabase.js";
 
 type RewatchBody = {
   titleId?: unknown;

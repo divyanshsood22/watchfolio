@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { isAuthenticated } from "../_lib/auth";
-import { getSupabaseAdmin } from "../_lib/supabase";
-import { searchTmdb } from "../_lib/tmdb";
+import { isAuthenticated } from "../_lib/auth.js";
+import { getSupabaseAdmin } from "../_lib/supabase.js";
+import { searchTmdb } from "../_lib/tmdb.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");
