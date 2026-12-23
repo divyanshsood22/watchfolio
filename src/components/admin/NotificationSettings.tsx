@@ -212,7 +212,7 @@ export default function NotificationSettings() {
   }
 
   return (
-    <Card>
+    <Card className="glass-panel rounded-3xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bell className="h-5 w-5" />
@@ -291,7 +291,7 @@ export default function NotificationSettings() {
         )}
 
         {message && (
-          <p className="flex items-center gap-2 text-sm text-emerald-400">
+          <p className="flex items-center gap-2 text-sm text-amber-300">
             <Check className="h-4 w-4" />
             {message}
           </p>
