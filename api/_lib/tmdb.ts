@@ -263,3 +263,60 @@ export async function getTmdbSeason(
 
   return season;
 }
+
+type TmdbVideo = {
+  key?: string;
+  site?: string;
+  type?: string;
+  official?: boolean;
+  published_at?: string;
+};
+
+type TmdbVideosResponse = {
+  results?: TmdbVideo[];
+};
+
+function pickTrailerUrl(videos: TmdbVideo[]): string | null {
+  const youtubeVideos = videos.filter(
+    (video) => video.site === "YouTube" && video.key,
+  );
+
+  const ranked = [...youtubeVideos].sort((a, b) => {
+    const score = (video: TmdbVideo) =>
+      (video.type === "Trailer" ? 4 : video.type === "Teaser" ? 2 : 0) +
+      (video.official ? 1 : 0);
+
+    return score(b) - score(a);
+  });
+
+  const trailer = ranked[0];
+  return trailer?.key
+    ? `https://www.youtube.com/watch?v=${trailer.key}`
+    : null;
+}
+
+export async function getSeasonTrailerUrl(
+  tmdbId: number,
+  seasonNumber: number,
+): Promise<string | null> {
+  try {
+    const seasonVideos = await tmdbFetch<TmdbVideosResponse>(
+      `/tv/${tmdbId}/season/${seasonNumber}/videos?language=en-US`,
+    );
+
+    const seasonTrailer = pickTrailerUrl(seasonVideos.results ?? []);
+    if (seasonTrailer) return seasonTrailer;
+  } catch {
+    // Fall through to show-level videos.
+  }
+
+  try {
+    const showVideos = await tmdbFetch<TmdbVideosResponse>(
+      `/tv/${tmdbId}/videos?language=en-US`,
+    );
+
+    return pickTrailerUrl(showVideos.results ?? []);
+  } catch {
+    return null;
+  }
+}
