@@ -12,11 +12,5 @@
       ],
       "destination": "/index.html"
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/cron/check-seasons",
-      "schedule": "0 4 * * *"
-    }
   ]
 }

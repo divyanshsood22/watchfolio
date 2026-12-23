@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, BellOff, Check, RefreshCw, Send } from "lucide-react";
+import { Bell, BellOff, Check, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -174,43 +174,6 @@ export default function NotificationSettings() {
     }
   }
 
-  async function handleCheckSeasons() {
-    setBusy(true);
-    setError("");
-    setMessage("");
-
-    try {
-      const response = await fetch("/api/admin/check-seasons", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      });
-
-      const data = (await response.json().catch(() => ({}))) as {
-        checked?: number;
-        notified?: unknown[];
-        error?: string;
-      };
-
-      if (!response.ok) {
-        throw new Error(data.error ?? "Season check failed");
-      }
-
-      setMessage(
-        `Checked ${data.checked ?? 0} series. New-season alerts sent: ${data.notified?.length ?? 0
-        }.`,
-      );
-    } catch (checkError) {
-      setError(
-        checkError instanceof Error
-          ? checkError.message
-          : "Season check failed",
-      );
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
     <Card className="glass-panel rounded-3xl">
       <CardHeader>
@@ -219,8 +182,7 @@ export default function NotificationSettings() {
           Notifications
         </CardTitle>
         <CardDescription>
-          Get a push alert when a completed series announces a new season,
-          with the trailer link.
+          Enable push notifications for Watchfolio on this device.
         </CardDescription>
       </CardHeader>
 
@@ -259,15 +221,6 @@ export default function NotificationSettings() {
                   >
                     <Send className="mr-2 h-4 w-4" />
                     {busy ? "Sending…" : "Send test push"}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => void handleCheckSeasons()}
-                    disabled={busy}
-                  >
-                    <RefreshCw className="mr-2 h-4 w-4" />
-                    Check seasons now
                   </Button>
                   <Button
                     type="button"
