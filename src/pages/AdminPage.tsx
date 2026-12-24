@@ -1,7 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
+  Bell,
   Check,
   Film,
+  Library,
+  ListChecks,
   Lock,
   LogOut,
   Plus,
@@ -27,6 +30,7 @@ import NotificationSettings from "@/components/admin/NotificationSettings";
 
 type AuthState = "loading" | "locked" | "unlocked";
 type MediaType = "movie" | "tv";
+type AdminTab = "add" | "library" | "episodes" | "settings";
 
 type SearchResult = {
   tmdbId: number;
@@ -73,6 +77,7 @@ export default function AdminPage() {
   const [adding, setAdding] = useState(false);
   const [addError, setAddError] = useState("");
   const [message, setMessage] = useState("");
+  const [tab, setTab] = useState<AdminTab>("add");
 
   useEffect(() => {
     let cancelled = false;
@@ -343,6 +348,27 @@ export default function AdminPage() {
           </Button>
         </header>
 
+        <nav className="glass-panel sticky top-3 z-20 flex gap-1 overflow-x-auto rounded-full p-1" aria-label="Admin sections">
+          {([
+            { id: "add", label: "Add Title", icon: Plus },
+            { id: "library", label: "Library", icon: Library },
+            { id: "episodes", label: "Episodes", icon: ListChecks },
+            { id: "settings", label: "Settings", icon: Bell },
+          ] as const).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTab(id)}
+              aria-pressed={tab === id}
+              className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition ${tab === id ? "bg-amber-400 text-black shadow-[0_8px_28px_rgba(245,176,65,0.35)]" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </button>
+          ))}
+        </nav>
+
+        {tab === "add" && (
         <Card className="glass-panel rounded-3xl">
           <CardContent className="pt-6">
             <form onSubmit={handleSearch} className="flex gap-3">
@@ -381,10 +407,12 @@ export default function AdminPage() {
           </CardContent>
         </Card>
 
-        <EpisodeTracker key={message} />
-        <LibraryManager key={`library-${message}`} />
-        <NotificationSettings />
-        {selected && (
+        )}
+
+        {tab === "episodes" && <EpisodeTracker key={message} />}
+        {tab === "library" && <LibraryManager key={`library-${message}`} />}
+        {tab === "settings" && <NotificationSettings />}
+        {tab === "add" && selected && (
           <Card className="glass-panel rounded-3xl ring-1 ring-amber-400/30">
             <CardHeader>
               <CardTitle>Add “{selected.title}”</CardTitle>
@@ -466,12 +494,13 @@ export default function AdminPage() {
           </Card>
         )}
 
-        {searched && results.length === 0 && !searching && (
+        {tab === "add" && searched && results.length === 0 && !searching && (
           <p className="text-center text-sm text-muted-foreground">
             No movies or series found for that search.
           </p>
         )}
 
+        {tab === "add" && (
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((result) => {
             const poster = posterUrl(result.posterPath);
@@ -552,8 +581,9 @@ export default function AdminPage() {
             );
           })}
         </section>
+        )}
 
-        {!searched && (
+        {tab === "add" && !searched && (
           <p className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
             <Star className="h-4 w-4" />
             Search for the first title you want in your archive.
