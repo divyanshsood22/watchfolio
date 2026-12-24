@@ -76,6 +76,7 @@ export default function EpisodeTracker() {
   const [loadingSeason, setLoadingSeason] = useState(false);
   const [savingEpisode, setSavingEpisode] = useState<number | null>(null);
   const [savingSeason, setSavingSeason] = useState(false);
+  const [confirmingSeason, setConfirmingSeason] = useState(false);
   const [watchedOn, setWatchedOn] = useState(todayLocal());
   const [ratings, setRatings] = useState<Record<number, string>>({});
   const [error, setError] = useState("");
@@ -226,11 +227,15 @@ export default function EpisodeTracker() {
     );
     if (unwatched.length === 0) return;
 
-    const confirmed = window.confirm(
-      `Mark all ${unwatched.length} unwatched episodes in Season ${seasonNumber} as watched on ${watchedOn}?`,
-    );
-    if (!confirmed) return;
+    if (!confirmingSeason) {
+      setConfirmingSeason(true);
+      setMessage(
+        `Click "Confirm mark season" to mark all ${unwatched.length} unwatched episodes in Season ${seasonNumber} as watched on ${watchedOn}.`,
+      );
+      return;
+    }
 
+    setConfirmingSeason(false);
     setSavingSeason(true);
     setError("");
     setMessage("");
@@ -279,6 +284,7 @@ export default function EpisodeTracker() {
       setMessage(
         `Season ${seasonNumber} marked as watched (${data.count ?? seasonData.episodes.length} episodes).`,
       );
+      await loadSeason();
     } catch (saveError) {
       setError(
         saveError instanceof Error
@@ -341,6 +347,7 @@ export default function EpisodeTracker() {
                   onChange={(event) => {
                     setSelectedSlug(event.target.value);
                     setSeasonNumber(1);
+                    setConfirmingSeason(false);
                     setMessage("");
                   }}
                 >
@@ -360,6 +367,7 @@ export default function EpisodeTracker() {
                   value={seasonNumber}
                   onChange={(event) => {
                     setSeasonNumber(Number(event.target.value));
+                    setConfirmingSeason(false);
                     setMessage("");
                   }}
                 >
@@ -406,7 +414,11 @@ export default function EpisodeTracker() {
                       onClick={() => void markSeasonWatched()}
                     >
                       <Check className="mr-2 h-4 w-4" />
-                      {savingSeason ? "Saving…" : "Mark season watched"}
+                      {savingSeason
+                        ? "Saving…"
+                        : confirmingSeason
+                          ? "Confirm mark season"
+                          : "Mark season watched"}
                     </Button>
                   </div>
 
